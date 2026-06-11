@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="전리품과 시세로 최적 계약서 제작 수익을 계산합니다.">
+  <title>계약서 계산기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div class="title-block">
+        <span class="eyebrow">HUNTER'S LEDGER</span>
+        <h1>계약서 계산기</h1>
+        <p>쌓인 전리품을 최대한 사용하고, 가장 저렴한 재료 조달법으로 최종 수익을 계산합니다.</p>
+      </div>
+      <div class="header-info">
+        <div>
+          <span>판매 수수료</span>
+          <strong>5%</strong>
+        </div>
+        <div>
+          <span>전리품 환산</span>
+          <strong>54 × 64</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel price-panel" aria-labelledby="price-title">
+        <div class="panel-heading">
+          <span class="step">01</span>
+          <div>
+            <h2 id="price-title">시세 입력</h2>
+            <p>개당 거래 가격을 입력하세요.</p>
+          </div>
+          <button class="ghost-button" id="clearPrices" type="button">초기화</button>
+        </div>
+
+        <div class="input-group">
+          <div class="group-title">
+            <h3>심장 시세</h3>
+            <span>각 1개씩 → 영혼불꽃 1개</span>
+          </div>
+          <div class="field-grid two-columns">
+            <label class="field">
+              <span>좀비 심장</span>
+              <div class="money-input"><input id="price-zombie" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="1234"><em>원</em></div>
+            </label>
+            <label class="field">
+              <span>스켈레톤 심장</span>
+              <div class="money-input"><input id="price-skeleton" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="1170"><em>원</em></div>
+            </label>
+            <label class="field">
+              <span>거미 심장</span>
+              <div class="money-input"><input id="price-spider" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="1015"><em>원</em></div>
+            </label>
+            <label class="field">
+              <span>크리퍼 심장</span>
+              <div class="money-input"><input id="price-creeper" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="2300"><em>원</em></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-group flame-group">
+          <div class="group-title">
+            <h3>영혼불꽃 시세</h3>
+            <span>완제품 직접 구매 가격</span>
+          </div>
+          <label class="field emphasized">
+            <span>영혼불꽃</span>
+            <div class="money-input"><input id="price-soulFlame" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="7000"><em>원</em></div>
+          </label>
+        </div>
+
+        <div class="input-group">
+          <div class="group-title">
+            <h3>계약서 판매 시세</h3>
+            <span>입력 가격에서 수수료 5% 차감</span>
+          </div>
+          <div class="contract-price-list">
+            <label class="field contract-field prosperity">
+              <span><i></i>번영의 영혼 계약서</span>
+              <div class="money-input"><input id="price-prosperity" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="17000"><em>원</em></div>
+            </label>
+            <label class="field contract-field shatter">
+              <span><i></i>파쇄의 영혼 계약서</span>
+              <div class="money-input"><input id="price-shatter" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="17000"><em>원</em></div>
+            </label>
+            <label class="field contract-field tide">
+              <span><i></i>만조의 영혼 계약서</span>
+              <div class="money-input"><input id="price-tide" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="17000"><em>원</em></div>
+            </label>
+            <label class="field contract-field conquest">
+              <span><i></i>정복의 영혼 계약서</span>
+              <div class="money-input"><input id="price-conquest" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="17000"><em>원</em></div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel loot-panel" aria-labelledby="calculation-title">
+        <div class="panel-heading">
+          <span class="step">02</span>
+          <div>
+            <h2 id="calculation-title">계산</h2>
+            <p>현재 보유량을 입력하세요. 1상자 = 54세트, 1세트 = 64개</p>
+          </div>
+          <button class="ghost-button" id="clearLoot" type="button">초기화</button>
+        </div>
+
+        <div class="loot-grid">
+          <div class="loot-field">
+            <span class="loot-index">01</span>
+            <span class="loot-name">사슴의 뿔<small>번영의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-deer-boxes" aria-label="사슴의 뿔 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-deer-sets" aria-label="사슴의 뿔 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-deer-items" aria-label="사슴의 뿔 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">02</span>
+            <span class="loot-name">미어캣의 꼬리<small>번영의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-meerkat-boxes" aria-label="미어캣의 꼬리 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-meerkat-sets" aria-label="미어캣의 꼬리 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-meerkat-items" aria-label="미어캣의 꼬리 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">03</span>
+            <span class="loot-name">기린의 가죽<small>파쇄의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-giraffe-boxes" aria-label="기린의 가죽 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-giraffe-sets" aria-label="기린의 가죽 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-giraffe-items" aria-label="기린의 가죽 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">04</span>
+            <span class="loot-name">코끼리의 상아<small>파쇄의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-elephant-boxes" aria-label="코끼리의 상아 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-elephant-sets" aria-label="코끼리의 상아 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-elephant-items" aria-label="코끼리의 상아 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">05</span>
+            <span class="loot-name">하마의 송곳니<small>만조의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-hippo-boxes" aria-label="하마의 송곳니 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-hippo-sets" aria-label="하마의 송곳니 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-hippo-items" aria-label="하마의 송곳니 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">06</span>
+            <span class="loot-name">플라밍고의 부리<small>만조의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-flamingo-boxes" aria-label="플라밍고의 부리 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-flamingo-sets" aria-label="플라밍고의 부리 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-flamingo-items" aria-label="플라밍고의 부리 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">07</span>
+            <span class="loot-name">칠면조의 깃털<small>정복의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-turkey-boxes" aria-label="칠면조의 깃털 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-turkey-sets" aria-label="칠면조의 깃털 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-turkey-items" aria-label="칠면조의 깃털 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+          <div class="loot-field">
+            <span class="loot-index">08</span>
+            <span class="loot-name">곰의 발바닥<small>정복의 계약서</small></span>
+            <div class="loot-units">
+              <label><input id="loot-bear-boxes" aria-label="곰의 발바닥 상자" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>상자</em></label>
+              <label><input id="loot-bear-sets" aria-label="곰의 발바닥 세트" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>세트</em></label>
+              <label><input id="loot-bear-items" aria-label="곰의 발바닥 개" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><em>개</em></label>
+            </div>
+          </div>
+        </div>
+
+        <button class="calculate-button" id="calculateButton" type="button">
+          <span>최적 조합 계산하기</span>
+          <i>→</i>
+        </button>
+        <p class="input-note">계산 후에도 입력값은 그대로 유지됩니다.</p>
+      </section>
+    </div>
+
+    <section class="panel result-panel" id="resultPanel" aria-labelledby="result-panel-title">
+      <div class="panel-heading result-panel-heading">
+        <span class="step">03</span>
+        <div>
+          <h2 id="result-panel-title">계산 결과</h2>
+          <p>추천 조달법과 계약서별 예상 수익을 확인하세요.</p>
+        </div>
+        <span class="result-status" id="resultStatus">계산 전</span>
+      </div>
+      <div class="result-content">
+        <div class="empty-result" id="emptyResult">
+          <span class="seal">契</span>
+          <h3>입력값을 채우고 계산해 보세요.</h3>
+          <p>전리품을 최대한 사용하는 제작량과 예상 순수익을 알려드립니다.</p>
+        </div>
+
+        <div class="results" id="results" hidden>
+          <div class="summary-card">
+            <div class="summary-head">
+              <div>
+                <span>추천 영혼불꽃 조달법</span>
+                <strong id="flameMethod">심장으로 제작</strong>
+              </div>
+              <span class="saving-badge" id="savingBadge">0원 절약</span>
+            </div>
+            <div class="summary-grid">
+              <div><span>영혼불꽃 필요</span><strong id="totalFlames">0개</strong></div>
+              <div><span>계약서 제작</span><strong id="totalContracts">0개</strong></div>
+              <div><span>재료 구매비</span><strong id="totalCost">0원</strong></div>
+              <div class="profit-summary"><span>예상 순수익</span><strong id="totalProfit">0원</strong></div>
+            </div>
+            <p class="purchase-guide" id="purchaseGuide"></p>
+          </div>
+
+          <div class="result-details">
+            <div class="result-title">
+              <h3>계약서별 계산</h3>
+              <span>판매가 − 수수료 5% − 영혼불꽃 비용</span>
+            </div>
+            <div class="contract-results" id="contractResults"></div>
+
+            <div class="remaining-block">
+              <div class="result-title">
+                <h3>남는 전리품</h3>
+                <span>제작 후 보유 수량</span>
+              </div>
+              <div class="remaining-grid" id="remainingGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

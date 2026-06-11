@@ -1,0 +1,13 @@
+{
+  "name": "contract-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "게임 전리품과 시세를 기반으로 계약서 제작 수익을 계산합니다.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node calculator.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
