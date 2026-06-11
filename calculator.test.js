@@ -35,7 +35,10 @@ assert.equal(prosperity.grossRevenue, 4000);
 assert.equal(prosperity.fee, 200);
 assert.equal(prosperity.netRevenue, 3800);
 assert.equal(prosperity.materialCost, 1600);
+assert.equal(prosperity.profitBeforeFee, 2400);
 assert.equal(prosperity.profit, 2200);
+assert.equal(result.totals.profitBeforeFee, 17200);
+assert.equal(result.totals.profit, 16100);
 
 const directResult = calculate({
   ...prices,

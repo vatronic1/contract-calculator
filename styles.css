@@ -571,7 +571,7 @@ input::-webkit-outer-spin-button {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   margin-top: 15px;
 }
 
@@ -600,10 +600,15 @@ input::-webkit-outer-spin-button {
   font-size: 12px;
 }
 
+.summary-grid .profit-before-summary strong {
+  color: var(--gold);
+}
+
 .summary-grid .profit-summary strong {
   color: var(--green);
 }
 
+.summary-grid .profit-before-summary.loss strong,
 .summary-grid .profit-summary.loss strong {
   color: var(--red);
 }
@@ -647,7 +652,7 @@ input::-webkit-outer-spin-button {
 
 .contract-result {
   display: grid;
-  grid-template-columns: minmax(160px, 1fr) repeat(4, minmax(70px, .65fr));
+  grid-template-columns: minmax(160px, 1fr) repeat(5, minmax(70px, .65fr));
   align-items: center;
   gap: 12px;
   min-height: 65px;
@@ -694,10 +699,15 @@ input::-webkit-outer-spin-button {
   font-size: 9px;
 }
 
+.result-stat.profit-before strong {
+  color: var(--gold);
+}
+
 .result-stat.profit strong {
   color: var(--green);
 }
 
+.result-stat.profit-before.loss strong,
 .contract-result.loss .result-stat.profit strong {
   color: var(--red);
 }
@@ -832,6 +842,11 @@ input::-webkit-outer-spin-button {
   }
 
   .summary-grid > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .summary-grid > div:nth-child(5) {
     padding-left: 0;
     border-left: 0;
   }

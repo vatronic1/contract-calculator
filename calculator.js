@@ -82,6 +82,7 @@
       const netRevenue = grossRevenue - fee;
       const flameCount = quantity * FLAMES_PER_CONTRACT;
       const materialCost = flameCount * flameUnitCost;
+      const profitBeforeFee = grossRevenue - materialCost;
       const profit = netRevenue - materialCost;
       const profitPerContract = quantity ? profit / quantity : (salePrice * (1 - SALES_FEE_RATE)) - (FLAMES_PER_CONTRACT * flameUnitCost);
 
@@ -94,6 +95,7 @@
         netRevenue,
         flameCount,
         materialCost,
+        profitBeforeFee,
         profit,
         profitPerContract,
         isLoss: quantity > 0 && profit < 0
@@ -107,6 +109,7 @@
       fee: result.fee + contract.fee,
       netRevenue: result.netRevenue + contract.netRevenue,
       materialCost: result.materialCost + contract.materialCost,
+      profitBeforeFee: result.profitBeforeFee + contract.profitBeforeFee,
       profit: result.profit + contract.profit
     }), {
       contracts: 0,
@@ -115,6 +118,7 @@
       fee: 0,
       netRevenue: 0,
       materialCost: 0,
+      profitBeforeFee: 0,
       profit: 0
     });
 

@@ -110,8 +110,11 @@ function renderResult(result) {
   $("#totalFlames").textContent = `${result.totals.flames.toLocaleString("ko-KR")}개`;
   $("#totalContracts").textContent = `${result.totals.contracts.toLocaleString("ko-KR")}개`;
   $("#totalCost").textContent = money(result.totals.materialCost);
+  $("#totalProfitBeforeFee").textContent = money(result.totals.profitBeforeFee);
   $("#totalProfit").textContent = money(result.totals.profit);
 
+  const profitBeforeSummary = $(".profit-before-summary");
+  profitBeforeSummary.classList.toggle("loss", result.totals.profitBeforeFee < 0);
   const profitSummary = $(".profit-summary");
   profitSummary.classList.toggle("loss", result.totals.profit < 0);
 
@@ -141,8 +144,12 @@ function renderResult(result) {
         <span>수수료 / 실수령</span>
         <strong>-${money(contract.fee)} / ${money(contract.netRevenue)}</strong>
       </div>
+      <div class="result-stat profit-before ${contract.profitBeforeFee < 0 ? "loss" : ""}">
+        <span>수수료 전 수익</span>
+        <strong>${money(contract.profitBeforeFee)}</strong>
+      </div>
       <div class="result-stat profit">
-        <span>순수익</span>
+        <span>수수료 후 수익</span>
         <strong>${money(contract.profit)}</strong>
       </div>
     </article>
